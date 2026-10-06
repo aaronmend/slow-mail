@@ -5,7 +5,7 @@ import { PhotoScreen } from "@/components/Screen";
 export default function Welcome() {
   return (
     <PhotoScreen
-      src="/photos/welcome.png"
+      src="/photos/welcome.jpg"
       footer={
         <>
           <ButtonLink variant="light" href="/onboarding/email">
