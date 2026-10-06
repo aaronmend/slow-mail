@@ -1,0 +1,79 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.illustration {
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+.mailboxButton {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--space-xs);
+}
+.ctaWrap {
+  position: sticky;
+  bottom: 0;
+  margin: auto calc(var(--space-lg) * -1) -40px;
+  padding: 60px var(--space-lg) 40px;
+  background: linear-gradient(to bottom, transparent, var(--surface-page) 45%);
+}
+.sortRow { display: flex; justify-content: flex-end; }
+.hint { text-align: center; color: var(--text-muted); }
+
+/* 4.4 swipe to open */
+.envelopeStage {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 280px;
+}
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding: 7px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  touch-action: none;
+  user-select: none;
+}
+.knob {
+  position: absolute;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--action-primary);
+  color: var(--text-on-inverse);
+  font-size: 22px;
+  cursor: grab;
+  z-index: 1;
+}
+.trackLabel { width: 100%; text-align: center; color: var(--text-link); }
+.tearing { animation: tear 0.7s ease forwards; }
+@keyframes tear {
+  40% { transform: rotate(-3deg) translateY(-6px); }
+  100% { transform: translateY(-30px) scale(1.05); opacity: 0; }
+}
+
+/* 4.5 reading */
+.letterBody {
+  white-space: pre-wrap;
+  animation: unfold 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top center;
+}
+@keyframes unfold {
+  from { transform: scaleY(0.4); opacity: 0; }
+}
