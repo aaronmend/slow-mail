@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { ButtonLink, TopBar } from "@/components/ui";
 import { Envelope } from "@/components/illustrations";
-import { SendForm } from "./SendForm";
+import { SendButton } from "./SendForm";
 import { Screen, layout } from "@/components/Screen";
 import { distanceKm, formatKm, formatRange } from "@/lib/delivery";
 import { getLetter } from "@/lib/letters";
@@ -19,10 +19,10 @@ export default async function Send({ searchParams }: { searchParams: Promise<{ i
     partner?.lat != null && me.lat != null ? distanceKm({ lat: me.lat, lng: me.lng! }, { lat: partner.lat, lng: partner.lng! }) : null;
 
   return (
-    <SendForm id={letter.id}>
-      <Screen
+    <Screen
         footer={
           <>
+            <SendButton id={letter.id} />
             <ButtonLink variant="secondary" href={`/write?id=${letter.id}`}>
               Keep editing
             </ButtonLink>
@@ -51,7 +51,6 @@ export default async function Send({ searchParams }: { searchParams: Promise<{ i
           )}
         </div>
         <p className="type-body-md">Once it&apos;s in the mail, it can&apos;t be cancelled.</p>
-      </Screen>
-    </SendForm>
+    </Screen>
   );
 }
