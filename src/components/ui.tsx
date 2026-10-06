@@ -140,8 +140,8 @@ export function LetterCard({
   compact = false,
 }: {
   title: string;
-  sub?: string;
-  meta: string;
+  sub?: ReactNode;
+  meta: ReactNode;
   href?: string;
   compact?: boolean;
 }) {
@@ -179,7 +179,7 @@ export function SettingsRow({
   onClick,
 }: {
   label?: string;
-  value: string;
+  value: ReactNode;
   action?: string;
   href?: string;
   onClick?: () => void;
@@ -271,5 +271,15 @@ export function TextButton({ children, onClick, href }: { children: ReactNode; o
     <button type="button" onClick={onClick} className={cx("type-label-link", s.linkButton)}>
       {children}
     </button>
+  );
+}
+
+/* ── Form helpers ────────────────────────────────────────── */
+export function FormError({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <p role="alert" className="type-body-sm" style={{ color: "var(--text-destructive)" }}>
+      {message}
+    </p>
   );
 }

@@ -1,35 +1,63 @@
-import { ButtonLink, SectionLabel, SettingsRow, TextButton, TopBar } from "@/components/ui";
+import { signOut } from "@/app/actions";
+import { SectionLabel, SettingsRow, TextButton, TopBar } from "@/components/ui";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Screen, layout } from "@/components/Screen";
-import { me, partner } from "@/lib/mock";
+import { When } from "@/components/When";
+import { place, requireSetup } from "@/lib/session";
+import { NotificationsRow } from "./NotificationsRow";
 
 // 5.1 Settings — both partners can edit both locations (confirmed in 5.3)
-export default function Settings() {
+export default async function Settings() {
+  const { me, partner, couple, email } = await requireSetup();
+
   return (
-    <Screen
-      footer={
-        <>
-          <ButtonLink variant="secondary" href="/">
-            Sign out
-          </ButtonLink>
-          <TextButton href="/settings/delete-account">Delete account</TextButton>
-        </>
-      }
-    >
-      <TopBar title="Settings" back="/mailbox" />
-      <SectionLabel>Locations</SectionLabel>
-      <div>
-        <SettingsRow label={`You (${me.name})`} value={`${me.city}, ${me.region}`} action="Edit" href="/settings/partner-location?self=1" />
-        <SettingsRow label={partner.name} value={`${partner.city}, ${partner.region}`} action="Edit" href="/settings/partner-location" />
-      </div>
-      <p className={`type-body-sm ${layout.muted}`}>
-        Delivery times are based on these cities. Adjust them if either of you moves.
-      </p>
-      <SectionLabel>Account</SectionLabel>
-      <div>
-        <SettingsRow label="Email" value="you@example.com" action="›" />
-        <SettingsRow label="Notifications" value="Email me when a letter arrives" action="On" />
-        <SettingsRow label="Partner" value={`Paired with ${partner.name} since Oct 1`} action="›" />
-      </div>
-    </Screen>
+    <form action={signOut} style={{ display: "contents" }}>
+      <Screen
+        footer={
+          <>
+            <SubmitButton variant="secondary" pendingLabel="Signing out…">
+              Sign out
+            </SubmitButton>
+            <TextButton href="/settings/delete-account">Delete account</TextButton>
+          </>
+        }
+      >
+        <TopBar title="Settings" back="/mailbox" />
+        <SectionLabel>Locations</SectionLabel>
+        <div>
+          <SettingsRow label={`You (${me.display_name})`} value={place(me)} action="Edit" href="/settings/location?who=me" />
+          {partner ? (
+            <SettingsRow
+              label={partner.display_name ?? "Partner"}
+              value={place(partner)}
+              action="Edit"
+              href="/settings/location?who=partner"
+            />
+          ) : (
+            <SettingsRow label="Partner" value="Not joined yet" action="Invite" href="/pair/invite" />
+          )}
+        </div>
+        <p className={`type-body-sm ${layout.muted}`}>
+          Delivery times are based on these cities. Adjust them if either of you moves.
+        </p>
+        <SectionLabel>Account</SectionLabel>
+        <div>
+          <SettingsRow label="Email" value={email ?? ""} />
+          <NotificationsRow on={me.notify_email} />
+          <SettingsRow
+            label="Partner"
+            value={
+              partner && couple.paired_at ? (
+                <>
+                  Paired with {partner.display_name} since <When iso={couple.paired_at} />
+                </>
+              ) : (
+                `Invite code ${couple.invite_code}`
+              )
+            }
+          />
+        </div>
+      </Screen>
+    </form>
   );
 }

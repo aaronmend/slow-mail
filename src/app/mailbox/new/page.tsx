@@ -1,29 +1,24 @@
-"use client";
-
-import { useState } from "react";
-import { LetterCard, SortButton, TopBar } from "@/components/ui";
+import { redirect } from "next/navigation";
 import { Mailbox } from "@/components/illustrations";
 import { Screen } from "@/components/Screen";
-import { newLetters } from "@/lib/mock";
+import { TopBar } from "@/components/ui";
+import { getMailbox } from "@/lib/letters";
+import { requireSetup } from "@/lib/session";
 import styles from "../mailbox.module.css";
+import { NewList } from "./NewList";
 
 // 4.3 New letters (4.2a mailbox-opens animation goes before this screen later)
-export default function NewLetters() {
-  const [order, setOrder] = useState<"oldest" | "newest">("oldest");
-  const list = order === "oldest" ? newLetters : [...newLetters].reverse();
+export default async function NewLetters() {
+  const ctx = await requireSetup();
+  const { unread } = await getMailbox(ctx);
+  if (unread.length === 0) redirect("/mailbox");
+  const from = ctx.partner?.display_name ?? "your partner";
 
   return (
     <Screen>
-      <TopBar title={`${newLetters.length} new letters`} back="/mailbox?new=1" />
+      <TopBar title={`${unread.length} new letter${unread.length > 1 ? "s" : ""}`} back="/mailbox" />
       <Mailbox flagUp width={214} className={styles.illustration} />
-      <div className={styles.sortRow}>
-        <SortButton order={order} onToggle={() => setOrder(order === "oldest" ? "newest" : "oldest")} />
-      </div>
-      <div className={styles.section}>
-        {list.map((l) => (
-          <LetterCard key={l.id} compact title="From Maya" meta={l.sent} href={`/letters/${l.id}/open`} />
-        ))}
-      </div>
+      <NewList from={from} letters={unread.map((l) => ({ id: l.id, sentAt: l.sent_at!, city: l.from_city ?? "" }))} />
     </Screen>
   );
 }

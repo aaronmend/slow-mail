@@ -1,8 +1,13 @@
+import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/ui";
 import { PhotoScreen } from "@/components/Screen";
+import { getContext } from "@/lib/session";
 
 // 1.1 Welcome
-export default function Welcome() {
+export default async function Welcome() {
+  const { userId } = await getContext();
+  if (userId) redirect("/start");
+
   return (
     <PhotoScreen
       src="/photos/welcome.jpg"
