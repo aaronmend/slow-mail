@@ -1,0 +1,100 @@
+/*
+ * Slow Mail design tokens
+ * Source of truth: Figma file 5jHgHdTlYQiM2ebQzYFYRb
+ *   - "Slow Mail colours"   → primitives (--color-*)
+ *   - "Slow Mail · semantic" → semantic tokens, modes Ink (default) + Accent
+ *   - "Slow Mail · layout"   → --space-*, --radius-*
+ *   - Local text styles      → .type-* classes
+ * Variable names match Figma's code syntax: "surface/page" → var(--surface-page).
+ * Change a value here (or re-export from Figma) and every screen updates.
+ */
+
+:root {
+  /* ── Primitives ─────────────────────────────────────────── */
+  --text-primary: #120402;
+  --text-secondary: #2b2e2d;
+  --accent-default: #cf2815;
+  --accent-subtle: #f7bfb5;
+  --decorative-palm-leaf: #8b9a6e;
+  --decorative-golden-bronze: #c2a239;
+  --decorative-orange: #f8aa04;
+  --decorative-forest: #142220;
+  --decorative-postmark-blue: #2b4570;
+  --background-pale-oak: #e1d0bb;
+  --background-almond-cream: #ebdece;
+  --background-linen: #f5ece0;
+  --feedback-destructive: #85140a;
+
+  /* ── Semantic · Ink mode (default) ──────────────────────── */
+  --surface-page: var(--background-linen);
+  --surface-card: var(--background-almond-cream);
+  --surface-sunken: var(--background-pale-oak);
+  --surface-inverse: var(--text-primary);
+
+  --text-default: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --text-on-inverse: var(--background-linen);
+  --text-accent: var(--accent-default);
+  --text-destructive: var(--feedback-destructive);
+  --text-label: var(--text-secondary);
+  --text-link: var(--text-primary);
+
+  --border-subtle: rgb(18 4 2 / 0.16);
+  --border-strong: var(--text-primary);
+  --border-focus: var(--text-primary);
+
+  --action-primary: var(--text-primary);
+  --action-destructive: var(--feedback-destructive);
+
+  --icon-default: var(--text-primary);
+  --icon-on-inverse: var(--background-linen);
+  --icon-muted: var(--text-secondary);
+  --icon-active: var(--text-primary);
+
+  --accent-flag: var(--accent-default);
+  --accent-glow: var(--decorative-orange);
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-screen: 40px;
+  --radius-full: 999px;
+
+  /* ── Type families (set by next/font in layout.tsx) ─────── */
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-courier-prime), "Courier New", monospace;
+}
+
+/* Semantic · Accent mode — opt in per screen/section with data-theme="accent" */
+[data-theme="accent"] {
+  --action-primary: var(--accent-default);
+  --text-label: var(--accent-default);
+  --text-link: var(--accent-default);
+  --icon-active: var(--accent-default);
+  --border-focus: var(--accent-default);
+}
+
+/* ── Text styles (mirror Figma local text styles) ─────────── */
+.type-display-lg { font: 500 40px/1.12 var(--font-serif); letter-spacing: -0.01em; }
+.type-display-md { font: 500 32px/1.15 var(--font-serif); letter-spacing: -0.005em; }
+.type-heading-lg { font: 500 26px/1.2 var(--font-serif); }
+.type-heading-md { font: 500 22px/1.25 var(--font-serif); }
+.type-heading-sm { font: 500 18px/1.25 var(--font-serif); }
+.type-body-lg { font: 400 18px/1.45 var(--font-serif); }
+.type-body-md { font: 400 16px/1.45 var(--font-serif); }
+.type-body-sm { font: 400 14px/1.4 var(--font-serif); }
+.type-body-italic { font: italic 400 15px/1.35 var(--font-serif); }
+.type-letter-body { font: 400 19px/1.65 var(--font-serif); }
+.type-label-section { font: 700 12px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.type-label-meta { font: 400 12px/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.type-label-button { font: 700 15px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.type-label-link { font: 700 13px/1.3 var(--font-mono); letter-spacing: 0.02em; }

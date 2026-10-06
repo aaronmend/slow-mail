@@ -1,0 +1,184 @@
+/* ── Buttons (Figma: Button/Primary, Secondary, Light, Ghost light, Primary + icon) ── */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 54px;
+  padding: 18px var(--space-lg);
+  border-radius: var(--radius-md);
+  font: 700 15px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+.button:active { transform: scale(0.98); }
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.primary { background: var(--action-primary); color: var(--text-on-inverse); }
+.secondary { min-height: 56px; border: 1px solid var(--border-strong); color: var(--text-default); }
+.light { background: var(--surface-page); color: var(--text-default); }
+.ghostLight { color: var(--text-on-inverse); }
+.destructive { background: var(--action-destructive); color: var(--text-on-inverse); }
+
+/* ── Input ── */
+.input {
+  width: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-default);
+  font: 400 16px/1.45 var(--font-serif);
+}
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--border-focus); }
+
+/* ── Icon badge + Progress ── */
+.iconBadge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-focus);
+  color: var(--icon-active);
+  font-size: 18px;
+}
+.progress { display: flex; gap: 6px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--icon-active); opacity: 0.2; }
+.dotOn { opacity: 1; }
+.header { display: flex; align-items: center; gap: var(--space-sm); }
+
+/* ── Next button ── */
+.nextButton {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-left: auto;
+  border-radius: var(--radius-full);
+  background: var(--action-primary);
+  color: var(--text-on-inverse);
+  font-size: 22px;
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 24px;
+  margin: 0 calc(var(--space-sm) * -1);
+}
+.topBar > :first-child { justify-self: start; padding: 0 var(--space-sm); }
+.topBar > :last-child { justify-self: end; padding: 0 var(--space-sm); }
+.topBarTitle { text-align: center; }
+.iconButton { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--icon-default); font-size: 20px; }
+
+/* ── Letter card ── */
+.letterCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+.letterCardCompact { gap: var(--space-sm); padding: var(--space-sm); }
+.letterText { display: flex; flex-direction: column; gap: var(--space-2xs); flex: 1; min-width: 0; }
+.letterCardCompact .letterText { gap: 2px; }
+.sub {
+  color: var(--text-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.meta { color: var(--text-muted); }
+.chevron { color: var(--icon-muted); font-size: 22px; }
+
+/* ── Settings row ── */
+.settingsRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+.settingsRow .letterText { gap: 3px; }
+.rowAction { color: var(--text-link); }
+
+/* ── Section label ── */
+.sectionLabel { color: var(--text-label); }
+
+/* ── Sort button ── */
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 6px var(--space-xs);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+/* ── Image placeholder ── */
+.imagePlaceholder {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+
+/* ── Code boxes (invite code) ── */
+.code { display: flex; gap: var(--space-xs); }
+.codeBox {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 58px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  font: 500 22px/1.25 var(--font-serif);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-default);
+}
+input.codeBox:focus { outline: none; border-color: var(--border-focus); }
+
+/* ── Bottom sheet ── */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(18 4 2 / 0.45);
+  z-index: 10;
+  animation: fade 200ms ease;
+}
+.sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 430px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface-page);
+  z-index: 11;
+  animation: rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.handle { align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--border-subtle); }
+.linkButton { align-self: center; padding: var(--space-xs); color: var(--text-link); }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translate(-50%, 100%); } }

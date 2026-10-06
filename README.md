@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Slow Mail
 
-## Getting Started
+Slow letters for people far apart. Delivery time depends on the real distance between you.
 
-First, run the development server:
+Design source: Figma file `5jHgHdTlYQiM2ebQzYFYRb` (Hi-fi page).
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000/screens to see every screen, numbered to match Figma.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File | Figma equivalent |
+| --- | --- | --- |
+| Colours, spacing, radii, text styles | `src/styles/tokens.css` | Variables (Slow Mail colours / semantic / layout) and text styles |
+| Fonts | `src/app/fonts/` and `src/app/layout.tsx` | Newsreader, Courier Prime |
+| UI components | `src/components/ui.tsx` | Hi-fi component library |
+| Illustrations (mailbox, envelope, stamp, waiting) | `src/components/illustrations.tsx` | Illustration components |
+| Screen shell, paper grain, photo backdrop | `src/components/Screen.tsx` | Paper background, Photo backdrop |
+| Placeholder data | `src/lib/mock.ts` | n/a (replaced by Supabase) |
 
-## Learn More
+## Changing things later
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Colour**: edit the primitive in `tokens.css`. Semantic tokens reference primitives, so every screen updates.
+- **Accent mode**: add `theme="accent"` to a `<Screen>` (or `data-theme="accent"` on any element).
+- **Font**: drop new `.woff2` files in `src/app/fonts/` and update `layout.tsx`. Keep the `--font-newsreader` and `--font-courier-prime` variable names, or rename them in `tokens.css`.
+- **Illustrations and animations**: replace the component bodies in `illustrations.tsx`, or the placeholder CSS animations in `write/seal` and `letters/[id]/open`, with Lottie or Rive. Keep the component names.
+- **New screen**: add a folder under `src/app/` with a `page.tsx`.
