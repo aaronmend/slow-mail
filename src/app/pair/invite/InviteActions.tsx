@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button } from "@/components/ui";
+import { Button, TextButton } from "@/components/ui";
 
 export function InviteActions({ code, name }: { code: string; name: string }) {
   const router = useRouter();
@@ -34,6 +34,7 @@ export function InviteActions({ code, name }: { code: string; name: string }) {
       <Button variant="secondary" onClick={copy}>
         {copied === "code" ? "Copied" : "Copy code"}
       </Button>
+      <TextButton href="/mailbox">Continue to my mailbox</TextButton>
     </>
   );
 }
