@@ -26,6 +26,8 @@ Copy `.env.example` to `.env.local` first. Each screen's file starts with a comm
 | Everything that changes data (sign in, send, pair…) | `src/app/actions.ts` | n/a |
 | Delivery speed maths | `src/lib/delivery.ts` and `public.delivery_hours` in the database | n/a |
 | Database setup | `supabase/migrations/` (run in order in Supabase's SQL Editor) | n/a |
+| Notification emails (wording, colours) | `src/emails/emails.config.ts`, preview at `/emails` | n/a |
+| Portfolio demo | `src/demo/` + `/demo` (uses the same `src/views/` screens) | n/a |
 
 ## Changing things later
 
@@ -38,3 +40,7 @@ Copy `.env.example` to `.env.local` first. Each screen's file starts with a comm
 ## How delivery time works
 
 Speed is **25.65 km/h in a straight line**: the average of Canada Post's Tracked Packet – International delivery standards from Toronto (41 destinations, business days converted to calendar days). Each letter gets that time plus or minus up to 24 hours (whole hours), with a minimum of 24 hours. The database decides the arrival time when a letter is sent, so it can't be changed from the browser. Letters stay invisible to the recipient until they arrive.
+
+## Notification emails
+
+Every 5 minutes Supabase (pg_cron) calls `/api/cron/notify`, which emails "a letter has arrived" and "your partner joined" through Resend. Edit wording and colours in `src/emails/emails.config.ts` and check them at `/emails`. Vercel needs `CRON_SECRET` (same value as the `cron_secret` in Supabase Vault), `RESEND_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
