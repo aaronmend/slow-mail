@@ -124,12 +124,12 @@ export async function deleteDraft(id: string): Promise<ActionResult> {
   return { ok: true };
 }
 
-export async function sendLetter(id: string, _prev?: ActionResult): Promise<ActionResult> {
+export async function sendLetter(id: string): Promise<ActionResult> {
   const { supabase } = await requireUser();
   const { error } = await supabase.rpc("send_letter", { p_letter: id });
   if (error) return { error: /empty/.test(error.message) ? "Your letter is empty." : error.message };
   revalidatePath("/mailbox");
-  redirect(`/write/sent?id=${id}`);
+  return { ok: true };
 }
 
 export async function markRead(id: string): Promise<ActionResult> {

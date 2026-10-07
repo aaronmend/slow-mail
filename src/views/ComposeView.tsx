@@ -1,13 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { deleteDraft, saveDraft } from "@/app/actions";
+import { useAppEnv } from "@/components/AppEnv";
 import { Button, FormError, SectionLabel, Sheet, TextButton, TopBar } from "@/components/ui";
 import { Screen } from "@/components/Screen";
 import styles from "./write.module.css";
 
-export function Composer({
+// 3.1 Compose (+ 3.1a Leave letter? sheet)
+export function ComposeView({
   id: initialId,
   initialBody,
   to,
@@ -20,7 +20,10 @@ export function Composer({
   city: string;
   leaveHref: string;
 }) {
-  const router = useRouter();
+  const { api, navigate } = useAppEnv();
+  const router = { push: (h: string) => navigate(h) };
+  const saveDraft = api.saveDraft;
+  const deleteDraft = api.deleteDraft;
   const [id, setId] = useState(initialId);
   const [body, setBody] = useState(initialBody);
   const [savedBody, setSavedBody] = useState(initialBody);

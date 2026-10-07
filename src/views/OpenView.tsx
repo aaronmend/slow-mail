@@ -1,14 +1,15 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
-import { markRead } from "@/app/actions";
+import { useAppEnv } from "@/components/AppEnv";
 import { Envelope } from "@/components/illustrations";
-import styles from "../../../mailbox/mailbox.module.css";
+import { Screen, layout } from "@/components/Screen";
+import { TopBar } from "@/components/ui";
+import styles from "./mailbox.module.css";
 
-// Drag the knob to "tear open". 4.4a tear animation is a placeholder for Rive later.
-export function SwipeToOpen({ id, children }: { id: string; children: ReactNode }) {
-  const router = useRouter();
+// 4.4 Swipe to open — drag the knob to "tear open". 4.4a tear animation is a placeholder for Rive later.
+export function OpenView({ id, title, subtitle }: { id: string; title: ReactNode; subtitle: ReactNode }) {
+  const { api, navigate } = useAppEnv();
   const track = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -19,14 +20,16 @@ export function SwipeToOpen({ id, children }: { id: string; children: ReactNode 
   const open = async () => {
     if (torn) return;
     setTorn(true);
-    await Promise.all([markRead(id), new Promise((r) => setTimeout(r, 650))]);
-    router.push(`/letters/${id}`);
+    await Promise.all([api.markRead(id), new Promise((r) => setTimeout(r, 650))]);
+    navigate(`/letters/${id}`, { replace: true });
   };
 
   const onMove = (e: React.PointerEvent) => {
     if (!dragging || !track.current) return;
     const rect = track.current.getBoundingClientRect();
-    setX(Math.max(0, Math.min(max(), e.clientX - rect.left - 33)));
+    // the demo scales phones down, so convert screen pixels back to layout pixels
+    const scale = rect.width / track.current.offsetWidth || 1;
+    setX(Math.max(0, Math.min(max(), (e.clientX - rect.left) / scale - 33)));
   };
 
   const onUp = () => {
@@ -39,13 +42,15 @@ export function SwipeToOpen({ id, children }: { id: string; children: ReactNode 
   };
 
   return (
-    <>
+    <Screen>
+      <TopBar title="New letter" back="/mailbox" />
       <div className={styles.envelopeStage}>
         <div className={torn ? styles.tearing : undefined} style={{ width: 280 }}>
           <Envelope open={torn} />
         </div>
       </div>
-      {children}
+      <h1 className="type-display-md">{title}</h1>
+      <p className={`type-body-md ${layout.muted}`}>{subtitle}</p>
       <div ref={track} className={styles.track} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <button
           type="button"
@@ -67,6 +72,6 @@ export function SwipeToOpen({ id, children }: { id: string; children: ReactNode 
           tear open
         </span>
       </div>
-    </>
+    </Screen>
   );
 }

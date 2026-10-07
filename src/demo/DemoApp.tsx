@@ -1,0 +1,201 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { AppApi } from "@/components/AppEnv";
+import { DemoPhone } from "./DemoPhone";
+import { KM, MAYA_REPLIES, PEOPLE, demoMs, newId, other, realDeliveryHours, seedLetters, type DemoLetter, type Who } from "./data";
+import s from "./demo.module.css";
+
+const FRAME_W = 390;
+const FRAME_H = 844;
+
+function useScale() {
+  const [state, setState] = useState({ scale: 0.8, narrow: false });
+  useEffect(() => {
+    const fit = () => {
+      const narrow = window.innerWidth < 900;
+      const availH = window.innerHeight - (narrow ? 170 : 210);
+      const availW = narrow ? window.innerWidth - 32 : (window.innerWidth - 120) / 2;
+      setState({ narrow, scale: Math.max(0.45, Math.min(1, availH / FRAME_H, availW / FRAME_W)) });
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+  return state;
+}
+
+export function DemoApp() {
+  // Rendered client-only (see DemoLoader), so seeding from the clock is safe.
+  const [letters, setLetters] = useState<DemoLetter[]>(() => seedLetters());
+  const [now, setNow] = useState(() => Date.now());
+  const [paths, setPaths] = useState<Record<Who, string>>({ tom: "/mailbox", maya: "/mailbox" });
+  const [active, setActive] = useState<Who>("tom");
+  const replied = useRef(new Set<string>());
+  const { scale, narrow } = useScale();
+
+  const reset = useCallback(() => {
+    replied.current = new Set();
+    setLetters(seedLetters());
+    setPaths({ tom: "/mailbox", maya: "/mailbox" });
+    setActive("tom");
+    setNow(Date.now());
+  }, []);
+
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(t);
+  }, []);
+
+  // Maya writes back on her own: a few seconds after she reads Tom's letter,
+  // or 25 s after it lands if the visitor never opens her phone.
+  useEffect(() => {
+    for (const l of letters) {
+      if (l.seed || l.from !== "tom" || l.status !== "sent" || !l.deliverAt || l.deliverAt > now) continue;
+      if (replied.current.has(l.id)) continue;
+      const ready = (l.readAt && now - l.readAt > 4000) || now - l.deliverAt > 25000;
+      if (!ready) continue;
+      replied.current.add(l.id);
+      const hours = realDeliveryHours(KM);
+      const body = MAYA_REPLIES[(replied.current.size - 1) % MAYA_REPLIES.length];
+      setLetters((prev) => [
+        ...prev,
+        {
+          id: newId(),
+          from: "maya",
+          to: "tom",
+          body,
+          status: "sent",
+          createdAt: now,
+          updatedAt: now,
+          sentAt: now,
+          deliverAt: now + demoMs(hours),
+          realHours: hours,
+        },
+      ]);
+    }
+  }, [now, letters]);
+
+  const makeApi = useCallback(
+    (who: Who): AppApi => ({
+      saveDraft: async (id, body) => {
+        const t = Date.now();
+        if (id) {
+          setLetters((prev) => prev.map((l) => (l.id === id ? { ...l, body, updatedAt: t } : l)));
+          return { ok: true, id };
+        }
+        const nid = newId();
+        setLetters((prev) => [...prev, { id: nid, from: who, to: other(who), body, status: "draft", createdAt: t, updatedAt: t }]);
+        return { ok: true, id: nid };
+      },
+      deleteDraft: async (id) => {
+        setLetters((prev) => prev.filter((l) => !(l.id === id && l.status === "draft")));
+        return { ok: true };
+      },
+      sendLetter: async (id) => {
+        const t = Date.now();
+        const hours = realDeliveryHours(KM);
+        setLetters((prev) =>
+          prev.map((l) =>
+            l.id === id ? { ...l, status: "sent", sentAt: t, updatedAt: t, deliverAt: t + demoMs(hours), realHours: hours } : l,
+          ),
+        );
+        return { ok: true };
+      },
+      markRead: async (id) => {
+        const t = Date.now();
+        setLetters((prev) => prev.map((l) => (l.id === id && !l.readAt ? { ...l, readAt: t } : l)));
+        return { ok: true };
+      },
+    }),
+    [],
+  );
+  const apis = useMemo(() => ({ tom: makeApi("tom"), maya: makeApi("maya") }), [makeApi]);
+  const setPathFor = useMemo(
+    () => ({
+      tom: (p: string) => setPaths((prev) => ({ ...prev, tom: p })),
+      maya: (p: string) => setPaths((prev) => ({ ...prev, maya: p })),
+    }),
+    [],
+  );
+
+  const unreadFor = (who: Who) =>
+    letters.filter((l) => l.to === who && l.status === "sent" && l.deliverAt! <= now && !l.readAt).length;
+  const inTransitFrom = (who: Who) => letters.filter((l) => l.from === who && l.status === "sent" && l.deliverAt! > now);
+
+  const hint = (who: Who) => {
+    const p = PEOPLE[who];
+    const o = PEOPLE[other(who)];
+    if (unreadFor(who) > 0) return paths[who] === "/mailbox" ? "New mail. Tap the mailbox ↑" : "Drag the knob to tear it open";
+    if (inTransitFrom(who).length > 0) return `On its way to ${o.city}. Watch ${o.name}'s phone`;
+    if (inTransitFrom(other(who)).length > 0) return `${o.name} wrote back. It's in the mail`;
+    if (paths[who].startsWith("/write")) return "Write anything, then seal and send";
+    return who === "tom" ? `Write ${o.name} a letter ↓` : `${p.name} is waiting for mail`;
+  };
+
+  const phone = (who: Who) => (
+    <figure className={s.phoneCol} key={who}>
+      <figcaption className={s.caption}>
+        <span className="type-label-section">{PEOPLE[who].name}</span>
+        <span className="type-label-meta">
+          {PEOPLE[who].city}, {PEOPLE[who].region}
+        </span>
+      </figcaption>
+      <div className={s.frameBox} style={{ width: FRAME_W * scale + 20 * scale, height: FRAME_H * scale + 20 * scale }}>
+        <div className={s.frame} style={{ transform: `scale(${scale})` }}>
+          <div className={s.screenBox}>
+          <div className={s.scroller}>
+            <DemoPhone
+              who={who}
+              letters={letters}
+              now={now}
+              api={apis[who]}
+              path={paths[who]}
+              setPath={setPathFor[who]}
+            />
+          </div>
+          </div>
+        </div>
+      </div>
+      <p className={`type-body-sm ${s.hint}`} aria-live="polite">
+        {hint(who)}
+      </p>
+    </figure>
+  );
+
+  return (
+    <div className={s.page}>
+      <header className={s.header}>
+        <div>
+          <p className={`type-label-section ${s.kicker}`}>Slow Mail · interactive demo</p>
+          <h1 className="type-heading-lg">Two people, two phones, {Math.round(KM).toLocaleString("en-CA")} km apart.</h1>
+          <p className={`type-body-sm ${s.sub}`}>
+            In the real app a letter from Toronto to Lisbon takes about 9 days. Here, 1 day passes in 1.6 seconds.
+          </p>
+        </div>
+        <button type="button" className={`type-label-link ${s.reset}`} onClick={reset}>
+          Reset demo
+        </button>
+      </header>
+
+      {narrow && (
+        <div className={s.tabs} role="tablist" aria-label="Choose a phone">
+          {(["tom", "maya"] as Who[]).map((w) => (
+            <button
+              key={w}
+              role="tab"
+              aria-selected={active === w}
+              className={`type-label-button ${s.tab} ${active === w ? s.tabOn : ""}`}
+              onClick={() => setActive(w)}
+            >
+              {PEOPLE[w].name}
+              {unreadFor(w) > 0 && <span className={s.dot} aria-label="new mail" />}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className={s.phones}>{narrow ? phone(active) : (["tom", "maya"] as Who[]).map(phone)}</div>
+    </div>
+  );
+}

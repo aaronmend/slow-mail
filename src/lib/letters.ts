@@ -24,8 +24,4 @@ export async function getLetter(ctx: Ctx, id: string) {
   return data as Letter | null;
 }
 
-/** First line of a letter for card previews. */
-export const preview = (body: string, n = 70) => {
-  const flat = body.replace(/\s+/g, " ").trim();
-  return flat.length > n ? `${flat.slice(0, n)}…` : flat || "Empty letter";
-};
+export { preview } from "./text";
