@@ -1,0 +1,125 @@
+.page {
+  min-height: 100dvh;
+  padding: 24px 16px 32px;
+  background: var(--surface-sunken);
+  color: var(--text-default);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto 20px;
+}
+.kicker { color: var(--text-label); }
+.sub { color: var(--text-muted); margin-top: 4px; }
+
+.reset {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  color: var(--text-default);
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+}
+
+.phoneCol {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.caption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.caption > :first-child { color: var(--text-label); }
+.caption > :last-child { color: var(--text-muted); }
+
+/* Reserves the scaled size in the layout */
+.frameBox { position: relative; }
+
+/* The phone. `transform` also makes it the containing block for the app's fixed-position sheets. */
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 410px;
+  height: 864px;
+  padding: 10px;
+  border-radius: 54px;
+  background: var(--text-primary);
+  transform-origin: top left;
+  box-shadow: 0 30px 60px -30px rgb(18 4 2 / 0.5);
+}
+
+/* Fixed-position sheets inside the app pin to this box (transform makes it their containing block). */
+.screenBox {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  border-radius: 44px;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.scroller {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--surface-page);
+  --screen-min-height: 844px;
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar { display: none; }
+
+.hint {
+  min-height: 1.4em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tab {
+  position: relative;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  color: var(--text-default);
+}
+.tabOn {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--text-on-inverse);
+}
+.dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  border: 2px solid var(--surface-sunken);
+}
+
+@media (max-width: 899px) {
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .header h1 { font-size: 22px; }
+}

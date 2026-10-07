@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { getLetter } from "@/lib/letters";
 import { requireSetup } from "@/lib/session";
-import { Composer } from "./Composer";
+import { ComposeView } from "@/views/ComposeView";
 
-// 3.1 Compose (+ 3.1a Leave letter? sheet)
+// 3.1 Compose (+ 3.1a Leave letter? sheet) — view shared with /demo
 export default async function Write({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   const ctx = await requireSetup();
   const { id } = await searchParams;
@@ -12,7 +12,7 @@ export default async function Write({ searchParams }: { searchParams: Promise<{ 
 
   const to = ctx.partner?.display_name ?? null;
   return (
-    <Composer
+    <ComposeView
       id={draft?.id ?? null}
       initialBody={draft?.body ?? (to ? `Dear ${to},\n\n` : "")}
       to={to}

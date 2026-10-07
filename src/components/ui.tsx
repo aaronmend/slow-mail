@@ -1,6 +1,6 @@
 // Code versions of the Figma Hi-fi component library (frame 48:750).
 // Component names match Figma so design ↔ code stays easy to trace.
-import Link from "next/link";
+import { AppLink as Link } from "./AppEnv";
 import type { ComponentProps, ReactNode } from "react";
 import { Stamp } from "./illustrations";
 import s from "./ui.module.css";

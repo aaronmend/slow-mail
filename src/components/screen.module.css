@@ -5,7 +5,7 @@
   flex-direction: column;
   width: 100%;
   max-width: 430px;
-  min-height: 100dvh;
+  min-height: var(--screen-min-height, 100dvh);
   margin: 0 auto;
   padding: 64px var(--space-lg) 40px;
   gap: var(--space-md);
