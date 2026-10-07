@@ -12,7 +12,8 @@
   background: var(--surface-page);
   color: var(--text-default);
   isolation: isolate;
-  overflow-x: hidden;
+  /* clip (not hidden): hidden would make the screen its own scroll box and break sticky footers */
+  overflow-x: clip;
 }
 
 /* Texture/Paper grain */
