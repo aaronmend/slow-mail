@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, TextButton } from "@/components/ui";
 import { PhotoScreen } from "@/components/Screen";
 import { getContext } from "@/lib/session";
 
@@ -19,6 +19,9 @@ export default async function Welcome() {
           <ButtonLink variant="ghostLight" href="/pair/join">
             I have an invite code
           </ButtonLink>
+          <TextButton href="/onboarding/email?returning=1">
+            <span style={{ color: "var(--text-on-inverse)" }}>Already have an account? Sign in</span>
+          </TextButton>
         </>
       }
     >
