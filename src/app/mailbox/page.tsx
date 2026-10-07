@@ -17,10 +17,7 @@ export default async function MailboxPage() {
 
   return (
     <Screen>
-      <AutoRefresh seconds={ctx.couple.test_mode ? 10 : 60} />
-      {ctx.couple.test_mode && (
-        <p className={`type-label-meta ${styles.testBadge}`}>Test mode · 1 day = 1 minute</p>
-      )}
+      <AutoRefresh seconds={60} />
       <div className={styles.header}>
         <h1 className="type-display-md">Mailbox</h1>
         <IconButton href="/settings" label="Settings">
@@ -74,7 +71,7 @@ export default async function MailboxPage() {
               key={l.id}
               title={`To ${partner}`}
               sub={l.from_city && l.to_city ? `${l.from_city} → ${l.to_city}` : "At the post office"}
-              meta={l.deliver_at ? <>Arrives around <When iso={l.deliver_at} style={ctx.couple.test_mode ? "time" : "weekday"} /></> : "Leaves when they join"}
+              meta={l.deliver_at ? <>Arrives around <When iso={l.deliver_at} style="weekday" /></> : "Leaves when they join"}
             />
           ))}
         </section>

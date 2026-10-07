@@ -28,10 +28,4 @@ export function formatRange(km: number) {
   return minDays === maxDays ? `${minDays} day${minDays === 1 ? "" : "s"}` : `${minDays}–${maxDays} days`;
 }
 
-/** Test mode compresses travel: 1 day → 1 minute. */
-export function formatRangeTest(km: number) {
-  const { minDays, maxDays } = estimateRange(km);
-  return minDays === maxDays ? `~${minDays} min` : `${minDays}–${maxDays} min`;
-}
-
 export const formatKm = (km: number) => `${Math.round(km).toLocaleString("en-CA")} km`;
