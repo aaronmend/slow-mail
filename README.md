@@ -30,7 +30,7 @@ Copy `.env.example` to `.env.local` first. Each screen's file starts with a comm
 ## Changing things later
 
 - **Colour**: edit the primitive in `tokens.css`. Semantic tokens reference primitives, so every screen updates.
-- **Accent mode**: add `theme="accent"` to a `<Screen>` (or `data-theme="accent"` on any element).
+- **Accent / Ink mode**: Accent (red buttons, labels, links) is the default, matching Figma. Add `theme="ink"` to a `<Screen>` (or `data-theme="ink"` on any element) for the black version.
 - **Font**: drop new `.woff2` files in `src/app/fonts/` and update `layout.tsx`. Keep the `--font-newsreader` and `--font-courier-prime` variable names, or rename them in `tokens.css`.
 - **Illustrations and animations**: replace the component bodies in `illustrations.tsx`, or the placeholder CSS animations in `write/seal` and `letters/[id]/open`, with Lottie or Rive. Keep the component names.
 - **New screen**: add a folder under `src/app/` with a `page.tsx`.

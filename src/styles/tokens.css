@@ -25,7 +25,7 @@
   --background-linen: #f5ece0;
   --feedback-destructive: #85140a;
 
-  /* ── Semantic · Ink mode (default) ──────────────────────── */
+  /* ── Semantic · Accent mode (default — matches every Figma hi-fi screen) ── */
   --surface-page: var(--background-linen);
   --surface-card: var(--background-almond-cream);
   --surface-sunken: var(--background-pale-oak);
@@ -36,20 +36,20 @@
   --text-on-inverse: var(--background-linen);
   --text-accent: var(--accent-default);
   --text-destructive: var(--feedback-destructive);
-  --text-label: var(--text-secondary);
-  --text-link: var(--text-primary);
+  --text-label: var(--accent-default);
+  --text-link: var(--accent-default);
 
   --border-subtle: rgb(18 4 2 / 0.16);
   --border-strong: var(--text-primary);
-  --border-focus: var(--text-primary);
+  --border-focus: var(--accent-default);
 
-  --action-primary: var(--text-primary);
+  --action-primary: var(--accent-default);
   --action-destructive: var(--feedback-destructive);
 
   --icon-default: var(--text-primary);
   --icon-on-inverse: var(--background-linen);
   --icon-muted: var(--text-secondary);
-  --icon-active: var(--text-primary);
+  --icon-active: var(--accent-default);
 
   --accent-flag: var(--accent-default);
   --accent-glow: var(--decorative-orange);
@@ -74,13 +74,13 @@
   --font-mono: var(--font-courier-prime), "Courier New", monospace;
 }
 
-/* Semantic · Accent mode — opt in per screen/section with data-theme="accent" */
-[data-theme="accent"] {
-  --action-primary: var(--accent-default);
-  --text-label: var(--accent-default);
-  --text-link: var(--accent-default);
-  --icon-active: var(--accent-default);
-  --border-focus: var(--accent-default);
+/* Semantic · Ink mode — opt in per screen/section with data-theme="ink" */
+[data-theme="ink"] {
+  --action-primary: var(--text-primary);
+  --text-label: var(--text-secondary);
+  --text-link: var(--text-primary);
+  --icon-active: var(--text-primary);
+  --border-focus: var(--text-primary);
 }
 
 /* ── Text styles (mirror Figma local text styles) ─────────── */

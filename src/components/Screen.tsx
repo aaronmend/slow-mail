@@ -17,7 +17,7 @@ export function Screen({
   className?: string;
 }) {
   return (
-    <main className={[s.screen, className].filter(Boolean).join(" ")} data-theme={theme === "accent" ? "accent" : undefined}>
+    <main className={[s.screen, className].filter(Boolean).join(" ")} data-theme={theme === "ink" ? "ink" : undefined}>
       {children}
       {footer && <div className={s.footer}>{footer}</div>}
     </main>
