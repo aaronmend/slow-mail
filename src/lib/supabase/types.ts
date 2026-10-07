@@ -21,6 +21,7 @@ export type Couple = {
   created_by: string | null;
   created_at: string;
   paired_at: string | null;
+  test_mode: boolean;
 };
 
 export type Letter = {
@@ -62,6 +63,7 @@ export type Database = {
       };
       mark_read: { Args: { p_letter: string }; Returns: undefined };
       delete_account: { Args: Record<string, never>; Returns: undefined };
+      set_test_mode: { Args: { p_on: boolean }; Returns: undefined };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

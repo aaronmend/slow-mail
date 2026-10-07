@@ -3,7 +3,7 @@ import { ButtonLink, TopBar } from "@/components/ui";
 import { Envelope } from "@/components/illustrations";
 import { SendButton } from "./SendForm";
 import { Screen, layout } from "@/components/Screen";
-import { distanceKm, formatKm, formatRange } from "@/lib/delivery";
+import { distanceKm, formatKm, formatRange, formatRangeTest } from "@/lib/delivery";
 import { getLetter } from "@/lib/letters";
 import { requireSetup } from "@/lib/session";
 
@@ -36,7 +36,9 @@ export default async function Send({ searchParams }: { searchParams: Promise<{ i
         <div className={layout.stackSm}>
           {km != null ? (
             <>
-              <h1 className="type-heading-md">Arrives in {formatRange(km)}</h1>
+              <h1 className="type-heading-md">
+                Arrives in {ctx.couple.test_mode ? `${formatRangeTest(km)} (test mode)` : formatRange(km)}
+              </h1>
               <p className={`type-body-sm ${layout.muted}`}>
                 {me.city} → {partner!.city} · {formatKm(km)}
               </p>

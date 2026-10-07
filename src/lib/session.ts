@@ -55,5 +55,12 @@ export async function requireUser() {
   return ctx as Ctx & { userId: string };
 }
 
+/** Test mode is offered on preview deployments, locally, or to emails listed in TESTER_EMAILS. */
+export function canUseTestMode(email: string | null) {
+  if (process.env.VERCEL_ENV !== "production") return true;
+  const list = (process.env.TESTER_EMAILS ?? "").toLowerCase().split(",").map((s) => s.trim());
+  return !!email && list.includes(email.toLowerCase());
+}
+
 export const firstName = (p: Profile | null, fallback = "your partner") => p?.display_name ?? fallback;
 export const place = (p: Profile | null) => (p?.city ? [p.city, p.region || p.country].filter(Boolean).join(", ") : "Not set");

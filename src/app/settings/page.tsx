@@ -3,8 +3,9 @@ import { SectionLabel, SettingsRow, TextButton, TopBar } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
 import { Screen, layout } from "@/components/Screen";
 import { When } from "@/components/When";
-import { place, requireSetup } from "@/lib/session";
+import { canUseTestMode, place, requireSetup } from "@/lib/session";
 import { NotificationsRow } from "./NotificationsRow";
+import { TestModeRow } from "./TestModeRow";
 
 // 5.1 Settings — both partners can edit both locations (confirmed in 5.3)
 export default async function Settings() {
@@ -57,6 +58,17 @@ export default async function Settings() {
             }
           />
         </div>
+        {canUseTestMode(email) && (
+          <>
+            <SectionLabel>Testing</SectionLabel>
+            <div>
+              <TestModeRow on={couple.test_mode} />
+            </div>
+            <p className={`type-body-sm ${layout.muted}`}>
+              One day of travel becomes one minute. Turning it on also speeds up letters already in the mail.
+            </p>
+          </>
+        )}
       </Screen>
     </form>
   );

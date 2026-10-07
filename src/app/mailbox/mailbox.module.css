@@ -77,3 +77,10 @@
 @keyframes unfold {
   from { transform: scaleY(0.4); opacity: 0; }
 }
+
+.testBadge {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}

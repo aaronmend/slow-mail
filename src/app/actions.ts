@@ -139,6 +139,15 @@ export async function markRead(id: string): Promise<ActionResult> {
   return { ok: true };
 }
 
+/* ── Test mode (1 day of travel → 1 minute) ───────────────── */
+export async function setTestMode(on: boolean): Promise<ActionResult> {
+  const { supabase } = await requireUser();
+  const { error } = await supabase.rpc("set_test_mode", { p_on: on });
+  if (error) return { error: error.message };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
 /* ── 5.x Settings ─────────────────────────────────────────── */
 export async function setNotifications(on: boolean): Promise<ActionResult> {
   const { supabase, userId } = await requireUser();

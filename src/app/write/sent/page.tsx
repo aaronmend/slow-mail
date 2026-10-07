@@ -21,7 +21,7 @@ export default async function Sent({ searchParams }: { searchParams: Promise<{ i
         {letter.deliver_at ? (
           <>
             Your letter left {letter.from_city ?? ctx.me.city}. {name} can open it around{" "}
-            <When iso={letter.deliver_at} style="weekday" />.
+            <When iso={letter.deliver_at} style={ctx.couple.test_mode ? "time" : "weekday"} />.
           </>
         ) : (
           <>It&apos;s waiting at the post office and will set off the moment {name} joins.</>

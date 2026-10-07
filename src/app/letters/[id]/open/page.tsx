@@ -27,7 +27,8 @@ export default async function OpenLetter({ params }: { params: Promise<{ id: str
         <p className={`type-body-md ${layout.muted}`}>
           From {ctx.partner?.display_name ?? "your partner"} · sent <When iso={letter.sent_at!} />
           {letter.distance_km != null && ` · travelled ${formatKm(letter.distance_km)}`}
-          {days != null && ` over ${days} day${days > 1 ? "s" : ""}`}
+          {days != null && !ctx.couple.test_mode && ` over ${days} day${days > 1 ? "s" : ""}`}
+          {ctx.couple.test_mode && " · test mode"}
         </p>
       </SwipeToOpen>
     </Screen>
