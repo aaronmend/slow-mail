@@ -189,10 +189,9 @@ export function DemoApp() {
     <div className={s.page}>
       <header className={s.header}>
         <div>
-          <p className={`type-label-section ${s.kicker}`}>Slow Mail · interactive demo</p>
-          <h1 className="type-heading-lg">Two people, two phones, {Math.round(KM).toLocaleString("en-CA")} km apart.</h1>
+          <h1 className="type-heading-lg">Slow Mail • Interactive Demo</h1>
           <p className={`type-body-sm ${s.sub}`}>
-            Tom is in Toronto, Maya is in Lisbon. Write her a letter and follow it across the Atlantic.
+            Tom is in Toronto, Maya is in Lisbon. Write her a letter and see how it works.
           </p>
         </div>
         <button type="button" className={`type-label-link ${s.reset}`} onClick={reset}>
