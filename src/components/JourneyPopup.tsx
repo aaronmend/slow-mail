@@ -68,9 +68,7 @@ export function JourneyPopup({
               {p >= 1 ? (
                 <>Arrived after {formatKm(km)}.</>
               ) : (
-                <>
-                  {formatKm(left)} to go · {Math.round(p * 100)}% of the way
-                </>
+                <>{formatKm(left)} to go</>
               )}
             </p>
             <p className="type-body-sm">{arrival}</p>
