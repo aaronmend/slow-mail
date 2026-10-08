@@ -1,6 +1,6 @@
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { When } from "@/components/When";
-import { getMailbox, preview } from "@/lib/letters";
+import { getMailbox, journeyOf, preview } from "@/lib/letters";
 import { requireSetup } from "@/lib/session";
 import { MailboxView } from "@/views/MailboxView";
 
@@ -29,6 +29,7 @@ export default async function MailboxPage() {
         title: `To ${partner}`,
         sub: l.from_city && l.to_city ? `${l.from_city} → ${l.to_city}` : "At the post office",
         meta: l.deliver_at ? <>Arrives around <When iso={l.deliver_at} style="weekday" /></> : "Leaves when they join",
+        journey: journeyOf(l, ctx) ?? undefined,
       }))}
       arrived={arrived.map((l) => ({
         id: l.id,

@@ -127,7 +127,10 @@ export function DemoApp() {
     const p = PEOPLE[who];
     const o = PEOPLE[other(who)];
     if (unreadFor(who) > 0) return paths[who] === "/mailbox" ? "New mail. Tap the mailbox ↑" : "Drag the knob to tear it open";
-    if (inTransitFrom(who).length > 0) return `On its way to ${o.city}. Watch ${o.name}'s phone`;
+    if (inTransitFrom(who).length > 0)
+      return paths[who] === "/mailbox"
+        ? "Tap the letter in transit to see where it is"
+        : `On its way to ${o.city}. Watch ${o.name}'s phone`;
     if (inTransitFrom(other(who)).length > 0) return `${o.name} wrote back. It's in the mail`;
     if (paths[who].startsWith("/write")) return "Write anything, then seal and send";
     return who === "tom" ? `Write ${o.name} a letter ↓` : `${p.name} is waiting for mail`;
