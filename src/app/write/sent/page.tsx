@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { When } from "@/components/When";
-import { getLetter } from "@/lib/letters";
+import { getLetter, journeyOf } from "@/lib/letters";
 import { requireSetup } from "@/lib/session";
 import { SentView } from "@/views/SentView";
 
@@ -15,6 +15,7 @@ export default async function Sent({ searchParams }: { searchParams: Promise<{ i
   return (
     <SentView
       backHref={ctx.partner ? "/mailbox" : "/pair/waiting"}
+      journey={journeyOf(letter, ctx)}
       message={
         letter.deliver_at ? (
           <>

@@ -33,6 +33,10 @@ export type Letter = {
   from_city: string | null;
   to_city: string | null;
   distance_km: number | null;
+  from_lat: number | null;
+  from_lng: number | null;
+  to_lat: number | null;
+  to_lng: number | null;
   sent_at: string | null;
   deliver_at: string | null;
   read_at: string | null;

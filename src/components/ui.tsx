@@ -137,12 +137,15 @@ export function LetterCard({
   sub,
   meta,
   href,
+  onClick,
   compact = false,
 }: {
   title: string;
   sub?: ReactNode;
   meta: ReactNode;
   href?: string;
+  /** Makes the card a button (e.g. opens the journey map). */
+  onClick?: () => void;
   compact?: boolean;
 }) {
   const inner = (
@@ -161,13 +164,19 @@ export function LetterCard({
     </>
   );
   const cls = cx(s.letterCard, compact && s.letterCardCompact);
-  return href ? (
-    <Link href={href} className={cls}>
-      {inner}
-    </Link>
-  ) : (
-    <div className={cls}>{inner}</div>
-  );
+  if (href)
+    return (
+      <Link href={href} className={cls}>
+        {inner}
+      </Link>
+    );
+  if (onClick)
+    return (
+      <button type="button" onClick={onClick} className={cx(cls, s.letterCardButton)}>
+        {inner}
+      </button>
+    );
+  return <div className={cls}>{inner}</div>;
 }
 
 /* ── Settings row ────────────────────────────────────────── */

@@ -3,9 +3,19 @@ import { AppLink } from "@/components/AppEnv";
 import { Mailbox } from "@/components/illustrations";
 import { Screen, layout } from "@/components/Screen";
 import { ButtonLink, IconButton, LetterCard, PlusIcon, SectionLabel, SettingsIcon } from "@/components/ui";
+import type { Journey } from "@/components/JourneyMap";
+import { InTransitCard } from "./InTransitCard";
 import styles from "./mailbox.module.css";
 
-export type CardData = { id: string; title: string; sub?: ReactNode; meta: ReactNode; href?: string };
+export type CardData = {
+  id: string;
+  title: string;
+  sub?: ReactNode;
+  meta: ReactNode;
+  href?: string;
+  /** In-transit letters: tapping opens the journey map. */
+  journey?: Journey;
+};
 
 // 4.1 Mailbox — no new mail  /  4.2 Mailbox — new mail
 export function MailboxView({
@@ -18,6 +28,7 @@ export function MailboxView({
   arrived,
   showSettings = true,
   top,
+  now,
 }: {
   partnerName: string;
   unreadCount: number;
@@ -28,6 +39,8 @@ export function MailboxView({
   arrived: CardData[];
   showSettings?: boolean;
   top?: ReactNode;
+  /** Demo clock; the real app uses the device clock. */
+  now?: number;
 }) {
   const hasNew = unreadCount > 0;
   return (
@@ -78,7 +91,7 @@ export function MailboxView({
         <section className={styles.section}>
           <SectionLabel>In transit</SectionLabel>
           {inTransit.map((c) => (
-            <LetterCard key={c.id} title={c.title} sub={c.sub} meta={c.meta} href={c.href} />
+            <InTransitCard key={c.id} card={c} now={now} />
           ))}
         </section>
       )}

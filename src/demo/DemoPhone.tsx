@@ -13,11 +13,16 @@ import { SealView } from "@/views/SealView";
 import { SendView } from "@/views/SendView";
 import { SentView } from "@/views/SentView";
 import { When } from "@/components/When";
+import type { Journey } from "@/components/JourneyMap";
 import { preview } from "@/lib/text";
 import { DEMO_SECONDS_PER_DAY, KM, PEOPLE, other, type DemoLetter, type Who } from "./data";
 
 const secs = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
 const realDays = (l: DemoLetter) => Math.max(1, Math.round((l.realHours ?? 24) / 24));
+const journeyOf = (l: DemoLetter): Journey | undefined =>
+  l.sentAt && l.deliverAt
+    ? { from: PEOPLE[l.from], to: PEOPLE[l.to], sentAt: l.sentAt, deliverAt: l.deliverAt }
+    : undefined;
 
 export function DemoPhone({
   who,
@@ -87,6 +92,8 @@ export function DemoPhone({
       <SentView
         key={path}
         backHref="/mailbox"
+        journey={journeyOf(l)}
+        now={now}
         message={
           <>
             Your letter left {me.city}. In real life {partner.name} would open it in about {realDays(l)} days. Here it
@@ -133,6 +140,7 @@ export function DemoPhone({
     screen = (
       <MailboxView
         showSettings={false}
+        now={now}
         partnerName={partner.name}
         unreadCount={unread.length}
         openNewHref={unread.length === 1 ? `/letters/${unread[0].id}/open` : "/mailbox/new"}
@@ -148,6 +156,7 @@ export function DemoPhone({
           title: `To ${partner.name}`,
           sub: `${me.city} → ${partner.city}`,
           meta: `Arrives in ${secs(l.deliverAt! - now)}s · ${realDays(l)} days in real life`,
+          journey: journeyOf(l),
         }))}
         arrived={arrived.map((l) => ({
           id: l.id,

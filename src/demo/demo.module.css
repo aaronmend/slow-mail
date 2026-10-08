@@ -27,7 +27,99 @@
 .phones {
   display: flex;
   justify-content: center;
-  gap: 48px;
+  align-items: stretch;
+}
+
+/* ── Reveal: Tom alone → letter travels while Maya slides in → side by side ── */
+.lit,
+.dimmed {
+  transition: filter 700ms ease, opacity 700ms ease;
+}
+.dimmed {
+  filter: brightness(0.55) saturate(0.7);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.trackSlot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: width 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.trackOn,
+.trackOff {
+  transition: opacity 500ms ease;
+}
+.trackOn { opacity: 1; transition-delay: 850ms; }
+.trackOff { opacity: 0; }
+
+.mayaSlot {
+  flex: none;
+  display: flex;
+  justify-content: flex-start;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(80px);
+  transition:
+    width 900ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 700ms ease 300ms,
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms,
+    visibility 0s linear 900ms;
+}
+.mayaIn {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    width 900ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 700ms ease 300ms,
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms,
+    visibility 0s;
+}
+
+.journey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.journeyKicker { color: var(--text-label); }
+.journeySvg { overflow: visible; }
+.journeyRoute {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+.journeyDone {
+  fill: none;
+  stroke: var(--accent-default);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.journeyFrom { fill: var(--accent-default); }
+.journeyTo { fill: var(--surface-sunken); stroke: var(--text-primary); stroke-width: 2; }
+.journeyLetter { transition: transform 500ms linear; }
+.journeyEnvelope { fill: var(--background-linen); stroke: var(--text-primary); stroke-width: 1.5; }
+.journeyFlap { fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-linejoin: round; }
+.journeyMeta { color: var(--text-muted); }
+
+.trackNarrow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  animation: trackIn 500ms ease both;
+}
+@keyframes trackIn {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackSlot, .mayaSlot, .mayaIn, .lit, .dimmed, .journeyLetter { transition: none; }
 }
 
 .phoneCol {
