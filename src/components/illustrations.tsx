@@ -1,5 +1,6 @@
 // Placeholder illustrations exported from Figma, recoloured with design tokens.
 // Swap these for hand-drawn SVG / Rive / Lottie later. Keep the same component names.
+import s from "./illustrations.module.css";
 
 type SvgProps = { className?: string; width?: number | string; title?: string };
 
@@ -28,12 +29,13 @@ export function Mailbox({ flagUp = false, className, width = "100%", title }: Sv
               <stop offset="0.8" stopColor="var(--accent-subtle)" stopOpacity="0.12" />
               <stop offset="1" stopColor="var(--accent-subtle)" stopOpacity="0" />
             </radialGradient>
-            <filter id="mb-blur" x="12" y="7" width="356" height="306" filterUnits="userSpaceOnUse">
+            <filter id="mb-blur" x="0" y="0" width="380" height="320" filterUnits="userSpaceOnUse">
               <feGaussianBlur stdDeviation="14" />
             </filter>
           </defs>
-          <g opacity="0.7" filter="url(#mb-blur)">
-            <ellipse cx="190" cy="160" rx="150" ry="125" fill="url(#mb-glow)" />
+          {/* Figma: New mail glow — slow Dim ↔ Bright pulse (see illustrations.module.css) */}
+          <g filter="url(#mb-blur)">
+            <ellipse cx="190" cy="160" rx="150" ry="125" fill="url(#mb-glow)" className={s.glow} />
           </g>
         </>
       )}

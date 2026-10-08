@@ -1,0 +1,17 @@
+/* Figma: New mail glow — "Variants loop Dim ↔ Bright with Smart Animate for a slow pulse".
+   Dim = the resting glow; Bright ≈ 10% larger and a little stronger. Kept deliberately subtle. */
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.55;
+  animation: glowPulse 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { opacity: 0.55; transform: scale(1); }      /* State=Dim */
+  to   { opacity: 0.75; transform: scale(1.08); }   /* State=Bright */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none; opacity: 0.65; }
+}
