@@ -13,8 +13,22 @@ export const PEOPLE: Record<Who, DemoPerson> = {
 export const other = (w: Who): Who => (w === "tom" ? "maya" : "tom");
 export const KM = distanceKm(PEOPLE.tom, PEOPLE.maya);
 
-/** In the demo one day of travel takes this many seconds (Toronto → Lisbon ≈ 9 days ≈ 15 s). */
+/** In the demo one day passes in this many seconds (Toronto → Lisbon ≈ 9 days ≈ 15 s). */
 export const DEMO_SECONDS_PER_DAY = 1.6;
+
+// The demo runs on its own fast calendar, so every screen can show real dates and
+// day counts ("Arrives around Fri, Oct 17") exactly like the app, just sooner.
+const SPEED = 86_400 / DEMO_SECONDS_PER_DAY;
+let realStart = Date.now();
+let demoStart = realStart;
+/** Current time on the demo calendar (ms). */
+export const demoNow = () => demoStart + (Date.now() - realStart) * SPEED;
+export function resetDemoClock() {
+  realStart = Date.now();
+  demoStart = realStart;
+}
+/** Converts a real-world wait (ms on the visitor's watch) to demo-calendar ms. */
+export const demoSpan = (realMs: number) => realMs * SPEED;
 
 export type DemoLetter = {
   id: string;
@@ -39,14 +53,14 @@ export function realDeliveryHours(km: number) {
   return Math.max(MIN_HOURS, Math.round(km / KM_PER_HOUR) + jitter);
 }
 
-export const demoMs = (realHours: number) => (realHours / 24) * DEMO_SECONDS_PER_DAY * 1000;
+export const hoursMs = (hours: number) => hours * 3_600_000;
 
 let n = 0;
 export const newId = () => `d${Date.now().toString(36)}${(n++).toString(36)}`;
 
 const DAY = 86_400_000;
 
-export function seedLetters(now = Date.now()): DemoLetter[] {
+export function seedLetters(now = demoNow()): DemoLetter[] {
   const sent = (from: Who, body: string, daysAgoSent: number, travelDays: number, read: boolean, extra = 0): DemoLetter => {
     const sentAt = now - daysAgoSent * DAY;
     const deliverAt = sentAt + travelDays * DAY - extra;
