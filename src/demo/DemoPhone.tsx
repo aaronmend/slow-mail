@@ -15,10 +15,9 @@ import { SentView } from "@/views/SentView";
 import { When } from "@/components/When";
 import type { Journey } from "@/components/JourneyMap";
 import { preview } from "@/lib/text";
-import { DEMO_SECONDS_PER_DAY, KM, PEOPLE, other, type DemoLetter, type Who } from "./data";
+import { KM, PEOPLE, other, type DemoLetter, type Who } from "./data";
 
-const secs = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
-const realDays = (l: DemoLetter) => Math.max(1, Math.round((l.realHours ?? 24) / 24));
+const travelDays = (l: DemoLetter) => Math.max(1, Math.round((l.deliverAt! - l.sentAt!) / 86_400_000));
 const journeyOf = (l: DemoLetter): Journey | undefined =>
   l.sentAt && l.deliverAt
     ? { from: PEOPLE[l.from], to: PEOPLE[l.to], sentAt: l.sentAt, deliverAt: l.deliverAt }
@@ -77,13 +76,12 @@ export function DemoPhone({
   } else if (url.pathname === "/write/seal") {
     screen = <SealView key={path} id={id} />;
   } else if (url.pathname === "/write/send" && byId(id)) {
-    const demoS = Math.round((KM / 25.65 / 24) * DEMO_SECONDS_PER_DAY);
     screen = (
       <SendView
         key={path}
         id={id!}
         heading={`Arrives in ${formatRange(KM)}`}
-        sub={`${me.city} → ${partner.city} · ${formatKm(KM)} · in this demo, about ${demoS} seconds`}
+        sub={`${me.city} → ${partner.city} · ${formatKm(KM)}`}
       />
     );
   } else if (url.pathname === "/write/sent" && byId(id)) {
@@ -96,8 +94,8 @@ export function DemoPhone({
         now={now}
         message={
           <>
-            Your letter left {me.city}. In real life {partner.name} would open it in about {realDays(l)} days. Here it
-            arrives in {secs((l.deliverAt ?? now) - now)} seconds. Watch {partner.name}&apos;s phone.
+            Your letter left {me.city}. {partner.name} can open it around{" "}
+            <When iso={new Date(l.deliverAt ?? now).toISOString()} style="weekday" />.
           </>
         }
       />
@@ -113,7 +111,8 @@ export function DemoPhone({
           title={`A letter from ${PEOPLE[l.from].city}`}
           subtitle={
             <>
-              From {PEOPLE[l.from].name} · travelled {formatKm(KM)} over {realDays(l)} days
+              From {PEOPLE[l.from].name} · sent <When iso={new Date(l.sentAt!).toISOString()} /> · travelled{" "}
+              {formatKm(KM)} over {travelDays(l)} day{travelDays(l) > 1 ? "s" : ""}
             </>
           }
         />
@@ -148,14 +147,14 @@ export function DemoPhone({
           id: l.id,
           title: `To ${partner.name}`,
           sub: preview(l.body),
-          meta: "Draft · not sent",
+          meta: <>Edited <When iso={new Date(l.updatedAt).toISOString()} /> · not sent</>,
           href: `/write?id=${l.id}`,
         }))}
         inTransit={inTransit.map((l) => ({
           id: l.id,
           title: `To ${partner.name}`,
           sub: `${me.city} → ${partner.city}`,
-          meta: `Arrives in ${secs(l.deliverAt! - now)}s · ${realDays(l)} days in real life`,
+          meta: <>Arrives around <When iso={new Date(l.deliverAt!).toISOString()} style="weekday" /></>,
           journey: journeyOf(l),
         }))}
         arrived={arrived.map((l) => ({

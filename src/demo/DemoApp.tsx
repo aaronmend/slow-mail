@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AppApi } from "@/components/AppEnv";
 import { DemoJourney } from "./DemoJourney";
 import { DemoPhone } from "./DemoPhone";
-import { KM, MAYA_REPLIES, PEOPLE, demoMs, newId, other, realDeliveryHours, seedLetters, type DemoLetter, type Who } from "./data";
+import { KM, MAYA_REPLIES, PEOPLE, demoNow, demoSpan, hoursMs, newId, resetDemoClock, other, realDeliveryHours, seedLetters, type DemoLetter, type Who } from "./data";
 import s from "./demo.module.css";
 
 const FRAME_W = 390;
@@ -33,7 +33,7 @@ function useScale() {
 export function DemoApp() {
   // Rendered client-only (see DemoLoader), so seeding from the clock is safe.
   const [letters, setLetters] = useState<DemoLetter[]>(() => seedLetters());
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => demoNow());
   const [paths, setPaths] = useState<Record<Who, string>>({ tom: "/mailbox", maya: "/mailbox" });
   const [active, setActive] = useState<Who>("tom");
   const replied = useRef(new Set<string>());
@@ -43,15 +43,16 @@ export function DemoApp() {
 
   const reset = useCallback(() => {
     replied.current = new Set();
+    resetDemoClock();
     setLetters(seedLetters());
     setPaths({ tom: "/mailbox", maya: "/mailbox" });
     setActive("tom");
     setFirstSendId(null);
-    setNow(Date.now());
+    setNow(demoNow());
   }, []);
 
   useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 500);
+    const t = setInterval(() => setNow(demoNow()), 500);
     return () => clearInterval(t);
   }, []);
 
@@ -61,7 +62,7 @@ export function DemoApp() {
     for (const l of letters) {
       if (l.seed || l.from !== "tom" || l.status !== "sent" || !l.deliverAt || l.deliverAt > now) continue;
       if (replied.current.has(l.id)) continue;
-      const ready = (l.readAt && now - l.readAt > 4000) || now - l.deliverAt > 25000;
+      const ready = (l.readAt && now - l.readAt > demoSpan(4000)) || now - l.deliverAt > demoSpan(25000);
       if (!ready) continue;
       replied.current.add(l.id);
       const hours = realDeliveryHours(KM);
@@ -77,7 +78,7 @@ export function DemoApp() {
           createdAt: now,
           updatedAt: now,
           sentAt: now,
-          deliverAt: now + demoMs(hours),
+          deliverAt: now + hoursMs(hours),
           realHours: hours,
         },
       ]);
@@ -87,7 +88,7 @@ export function DemoApp() {
   const makeApi = useCallback(
     (who: Who): AppApi => ({
       saveDraft: async (id, body) => {
-        const t = Date.now();
+        const t = demoNow();
         if (id) {
           setLetters((prev) => prev.map((l) => (l.id === id ? { ...l, body, updatedAt: t } : l)));
           return { ok: true, id };
@@ -101,18 +102,18 @@ export function DemoApp() {
         return { ok: true };
       },
       sendLetter: async (id) => {
-        const t = Date.now();
+        const t = demoNow();
         const hours = realDeliveryHours(KM);
         if (who === "tom") setFirstSendId((cur) => cur ?? id);
         setLetters((prev) =>
           prev.map((l) =>
-            l.id === id ? { ...l, status: "sent", sentAt: t, updatedAt: t, deliverAt: t + demoMs(hours), realHours: hours } : l,
+            l.id === id ? { ...l, status: "sent", sentAt: t, updatedAt: t, deliverAt: t + hoursMs(hours), realHours: hours } : l,
           ),
         );
         return { ok: true };
       },
       markRead: async (id) => {
-        const t = Date.now();
+        const t = demoNow();
         setLetters((prev) => prev.map((l) => (l.id === id && !l.readAt ? { ...l, readAt: t } : l)));
         return { ok: true };
       },
@@ -191,7 +192,7 @@ export function DemoApp() {
           <p className={`type-label-section ${s.kicker}`}>Slow Mail · interactive demo</p>
           <h1 className="type-heading-lg">Two people, two phones, {Math.round(KM).toLocaleString("en-CA")} km apart.</h1>
           <p className={`type-body-sm ${s.sub}`}>
-            In the real app a letter from Toronto to Lisbon takes about 9 days. Here, 1 day passes in 1.6 seconds.
+            Tom is in Toronto, Maya is in Lisbon. Write her a letter and follow it across the Atlantic.
           </p>
         </div>
         <button type="button" className={`type-label-link ${s.reset}`} onClick={reset}>
