@@ -4,14 +4,15 @@ import { PhotoScreen } from "@/components/Screen";
 import { ButtonLink } from "@/components/ui";
 import j from "@/components/journey.module.css";
 
-// 3.4 On its way — with the journey map (sender only)
+// 3.4 On its way: heading + journey map (sender only).
+// `message` only shows when there's no map yet (letter waiting for the partner to join).
 export function SentView({
   message,
   backHref,
   journey,
   now,
 }: {
-  message: ReactNode;
+  message?: ReactNode;
   backHref: string;
   journey?: Journey | null;
   /** Demo clock; the real app uses the device clock. */
@@ -20,12 +21,10 @@ export function SentView({
   return (
     <PhotoScreen src="/photos/on-its-way.jpg" footer={<ButtonLink variant="light" href={backHref}>Back to mailbox</ButtonLink>}>
       <h1 className="type-display-md">Your letter is on its way!</h1>
-      <p className="type-body-md">{message}</p>
-      {journey && (
-        <>
-          <JourneyMap journey={journey} now={now} height={220} className={j.onPhoto} />
-          <p className={`type-label-meta ${j.photoCaption}`}>Tap it in your mailbox to check on it any time</p>
-        </>
+      {journey ? (
+        <JourneyMap journey={journey} now={now} height={220} className={j.onPhoto} />
+      ) : (
+        message && <p className="type-body-md">{message}</p>
       )}
     </PhotoScreen>
   );

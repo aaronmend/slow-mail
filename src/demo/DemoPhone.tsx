@@ -86,20 +86,7 @@ export function DemoPhone({
     );
   } else if (url.pathname === "/write/sent" && byId(id)) {
     const l = byId(id)!;
-    screen = (
-      <SentView
-        key={path}
-        backHref="/mailbox"
-        journey={journeyOf(l)}
-        now={now}
-        message={
-          <>
-            Your letter left {me.city}. {partner.name} can open it around{" "}
-            <When iso={new Date(l.deliverAt ?? now).toISOString()} style="weekday" />.
-          </>
-        }
-      />
-    );
+    screen = <SentView key={path} backHref="/mailbox" journey={journeyOf(l)} now={now} />;
   } else if (letterMatch && byId(letterMatch[1])) {
     const l = byId(letterMatch[1])!;
     const received = l.to === who;
