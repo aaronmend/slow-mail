@@ -45,7 +45,7 @@ export type DemoLetter = {
   readAt?: number;
   /** Real-world travel time this letter "would" have taken, in hours. */
   realHours?: number;
-  /** Pre-filled history (Maya never auto-replies to these). */
+  /** Pre-filled history (not animated between the phones). */
   seed?: boolean;
 };
 
