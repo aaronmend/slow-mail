@@ -144,13 +144,15 @@ export function DemoPhone({
           meta: <>Arrives around <When iso={new Date(l.deliverAt!).toISOString()} style="weekday" /></>,
           journey: journeyOf(l),
         }))}
-        arrived={arrived.map((l) => ({
-          id: l.id,
-          title: `From ${partner.name}`,
-          sub: l.readAt ? preview(l.body) : "Unopened",
-          meta: <>Arrived <When iso={new Date(l.deliverAt!).toISOString()} /> · {PEOPLE[l.from].city}</>,
-          href: l.readAt ? `/letters/${l.id}` : `/letters/${l.id}/open`,
-        }))}
+        arrived={arrived
+          .filter((l) => l.readAt)
+          .map((l) => ({
+            id: l.id,
+            title: `From ${partner.name}`,
+            sub: preview(l.body),
+            meta: <>Arrived <When iso={new Date(l.deliverAt!).toISOString()} /> · {PEOPLE[l.from].city}</>,
+            href: `/letters/${l.id}`,
+          }))}
       />
     );
   }

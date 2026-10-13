@@ -96,15 +96,19 @@ export function MailboxView({
         </section>
       )}
 
-      <section className={styles.section}>
-        <SectionLabel>Arrived</SectionLabel>
-        {arrived.length === 0 && (
-          <p className={`type-body-sm ${layout.muted}`}>Letters from {partnerName} will land here.</p>
-        )}
-        {arrived.map((c) => (
-          <LetterCard key={c.id} title={c.title} sub={c.sub} meta={c.meta} href={c.href} />
-        ))}
-      </section>
+      {/* Unread letters aren't listed — the mailbox is the only way in. Hide the empty
+          "Arrived" section while there's new mail so nothing competes with the flag. */}
+      {(arrived.length > 0 || !hasNew) && (
+        <section className={styles.section}>
+          <SectionLabel>Arrived</SectionLabel>
+          {arrived.length === 0 && (
+            <p className={`type-body-sm ${layout.muted}`}>Letters from {partnerName} will land here.</p>
+          )}
+          {arrived.map((c) => (
+            <LetterCard key={c.id} title={c.title} sub={c.sub} meta={c.meta} href={c.href} />
+          ))}
+        </section>
+      )}
 
       <div className={styles.ctaWrap}>
         <ButtonLink href="/write" icon={<PlusIcon />}>

@@ -31,13 +31,16 @@ export default async function MailboxPage() {
         meta: l.deliver_at ? <>Arrives around <When iso={l.deliver_at} style="weekday" /></> : "Leaves when they join",
         journey: journeyOf(l, ctx) ?? undefined,
       }))}
-      arrived={arrived.map((l) => ({
-        id: l.id,
-        title: `From ${partner}`,
-        sub: l.read_at ? preview(l.body) : "Unopened",
-        meta: <>Arrived <When iso={l.deliver_at!} /> · {l.from_city}</>,
-        href: l.read_at ? `/letters/${l.id}` : `/letters/${l.id}/open`,
-      }))}
+      // Unread letters only live in the mailbox (tap it to open); they join this list once read.
+      arrived={arrived
+        .filter((l) => l.read_at)
+        .map((l) => ({
+          id: l.id,
+          title: `From ${partner}`,
+          sub: preview(l.body),
+          meta: <>Arrived <When iso={l.deliver_at!} /> · {l.from_city}</>,
+          href: `/letters/${l.id}`,
+        }))}
     />
   );
 }
