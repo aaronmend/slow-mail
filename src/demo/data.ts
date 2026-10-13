@@ -13,8 +13,10 @@ export const PEOPLE: Record<Who, DemoPerson> = {
 export const other = (w: Who): Who => (w === "tom" ? "maya" : "tom");
 export const KM = distanceKm(PEOPLE.tom, PEOPLE.maya);
 
-/** In the demo one day passes in this many seconds (Toronto → Lisbon ≈ 9 days ≈ 15 s). */
-export const DEMO_SECONDS_PER_DAY = 1.6;
+/** In the demo one day passes in this many seconds (Toronto → Lisbon ≈ 9 days ≈ 10 s). */
+export const DEMO_SECONDS_PER_DAY = 1.07;
+/** After sending, the "On its way" screen shows for this long (real ms) before the other phone takes over. */
+export const HANDOVER_MS = 2000;
 
 // The demo runs on its own fast calendar, so every screen can show real dates and
 // day counts ("Arrives around Fri, Oct 17") exactly like the app, just sooner.
@@ -124,25 +126,3 @@ Maya`,
     ),
   ];
 }
-
-export const MAYA_REPLIES = [
-  `Dear Tom,
-
-Your letter came this morning. I read it twice on the balcony before work, then once more on the tram.
-
-I like that it took nine days. It felt like it had been somewhere.
-
-Maya`,
-  `Tom,
-
-Another one! I'm keeping them in the tin from the bakery downstairs. It's nearly full, which means you owe me a bigger tin.
-
-Maya`,
-  `Dear Tom,
-
-It rained all afternoon here, the warm kind. I sat by the window and thought about how this letter is already on its way to you while I'm still writing it, in a way.
-
-See you in nine days.
-
-Maya`,
-];

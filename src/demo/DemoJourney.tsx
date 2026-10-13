@@ -9,11 +9,14 @@ export function DemoJourney({
   letter,
   now,
   width,
+  reverse = false,
   compact = false,
 }: {
   letter: DemoLetter;
   now: number;
   width: number;
+  /** Maya → Tom: travel right to left. */
+  reverse?: boolean;
   compact?: boolean;
 }) {
   const total = letter.deliverAt! - letter.sentAt!;
@@ -21,10 +24,12 @@ export function DemoJourney({
   const days = Math.max(1, Math.round((letter.realHours ?? 24) / 24));
   const day = Math.min(days, Math.max(1, Math.ceil(p * days)));
 
-  // A gentle arc from Tom's side to Maya's side (quadratic Bézier).
+  // A gentle arc from the sender's phone to the recipient's (quadratic Bézier).
   const H = compact ? 90 : 150;
-  const P0 = { x: 10, y: H - 18 };
-  const P2 = { x: width - 10, y: H - 18 };
+  const left = { x: 10, y: H - 18 };
+  const right = { x: width - 10, y: H - 18 };
+  const P0 = reverse ? right : left;
+  const P2 = reverse ? left : right;
   const C = { x: width / 2, y: compact ? -10 : -40 };
   const lerp = (a: { x: number; y: number }, b: { x: number; y: number }, t: number) => ({
     x: a.x + (b.x - a.x) * t,
@@ -33,7 +38,9 @@ export function DemoJourney({
   const q0 = lerp(P0, C, p);
   const q1 = lerp(C, P2, p);
   const here = lerp(q0, q1, p);
-  const angle = (Math.atan2(q1.y - q0.y, q1.x - q0.x) * 180) / Math.PI;
+  let angle = (Math.atan2(q1.y - q0.y, q1.x - q0.x) * 180) / Math.PI;
+  if (angle > 90) angle -= 180; // keep the envelope upright when flying right to left
+  if (angle < -90) angle += 180;
 
   const from = PEOPLE[letter.from];
   const to = PEOPLE[letter.to];
