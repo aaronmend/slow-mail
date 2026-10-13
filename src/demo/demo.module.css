@@ -103,7 +103,7 @@
 }
 .journeyFrom { fill: var(--accent-default); }
 .journeyTo { fill: var(--surface-sunken); stroke: var(--text-primary); stroke-width: 2; }
-.journeyLetter { transition: transform 500ms linear; }
+.journeyLetter { transition: transform 250ms linear; }
 .journeyEnvelope { fill: var(--background-linen); stroke: var(--text-primary); stroke-width: 1.5; }
 .journeyFlap { fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-linejoin: round; }
 .journeyMeta { color: var(--text-muted); }
